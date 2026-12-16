@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7b2fbe">
+  <meta name="description" content="ZULFIYA SHOP — Go'zallik har bir detalda! Yuz parvarishi, lab bo'yoqlari, tush, tonal kremlar, atirlar, soch parvarishi va kosmetik to'plamlar.">
+  <title>ZULFIYA SHOP — Go'zallik har bir detalda!</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2220%22 fill=%22%237b2fbe%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-size=%2238%22 text-anchor=%22middle%22 fill=%22%23f1e0b0%22 font-family=%22Georgia%22 font-weight=%22bold%22%3EZ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <noscript><div class="noscript">Saytning ishlashi uchun brauzerda JavaScript yoqilgan bo'lishi kerak.</div></noscript>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>✨ 400 000 so'mdan yuqori buyurtmalarga yetkazib berish bepul</span>
+      <span class="topbar-right">Demo loyiha · ZULFIYA SHOP</span>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-top">
+      <a href="#" class="logo" data-action="go-home" aria-label="ZULFIYA SHOP — bosh sahifa">
+        <svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true">
+          <defs>
+            <linearGradient id="lgZ" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#a45ae0"/>
+              <stop offset="1" stop-color="#5e1f96"/>
+            </linearGradient>
+          </defs>
+          <circle cx="22" cy="22" r="21" fill="url(#lgZ)"/>
+          <circle cx="22" cy="22" r="18.5" fill="none" stroke="#e8c872" stroke-width="1.2"/>
+          <path d="M14 14h16l-12 16h13" fill="none" stroke="#f6e7bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="logo-text">ZULFIYA<em>SHOP</em></span>
+      </a>
+
+      <form class="search" id="searchForm" role="search" autocomplete="off">
+        <input type="search" id="searchInput" placeholder="Kosmetika qidirish: mascara, krem, atir..." aria-label="Mahsulot qidirish" enterkeyhint="search">
+        <button type="submit" aria-label="Qidirish">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
+        </button>
+        <div class="suggest" id="suggest" hidden></div>
+      </form>
+    </div>
+
+    <nav class="menu" aria-label="Asosiy menyu">
+      <div class="container menu-inner">
+        <button type="button" class="menu-btn" data-action="go-home" data-nav="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Bosh sahifa</span>
+        </button>
+        <button type="button" class="menu-btn" data-action="go-catalog" data-nav="catalog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg><span>Katalog</span>
+        </button>
+        <button type="button" class="menu-btn" data-action="go-makeup" data-nav="makeup">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6H9zM8 9h8v4H8zM7 13h10v8H7z"/></svg><span>Kosmetikalar</span>
+        </button>
+        <button type="button" class="menu-btn" id="favBtn" data-action="go-fav" data-nav="fav">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Sevimlilar</span>
+          <i class="badge-count" id="favBadge" hidden>0</i>
+        </button>
+        <button type="button" class="menu-btn" id="cartBtn" data-action="open-cart" data-nav="cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/></svg><span>Savatcha</span>
+          <i class="badge-count" id="cartBadge" hidden>0</i>
+        </button>
+        <button type="button" class="menu-btn" data-action="open-profile" data-nav="profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Profil</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="app">
+
+    <!-- ============ BOSH SAHIFA ============ -->
+    <section class="view" id="view-home">
+
+      <div class="container hero">
+        <div class="slider" id="slider" aria-roledescription="karusel" aria-label="Reklama bannerlari">
+          <div class="slider-track" id="sliderTrack">
+
+            <article class="slide s1">
+              <div class="slide-text">
+                <span class="slide-tag">Yangi mavsum kolleksiyasi</span>
+                <h1>ZULFIYA SHOP — Go'zallik har bir detalda!</h1>
+                <p>Lab bo'yoqlari, tush, tonal kremlar, atirlar va parvarish vositalari — mashhur brendlar bir joyda.</p>
+                <div class="slide-btns">
+                  <button type="button" class="btn-gold" data-action="go-makeup">Kosmetikalarni ko'rish</button>
+                  <button type="button" class="btn-ghost" data-action="flag" data-flag="deals">Chegirmalar</button>
+                </div>
+              </div>
+              <div class="slide-art" aria-hidden="true">
+                <figure class="art a1"><img src="https://loremflickr.com/520/640/cosmetics,makeup?lock=901" alt="" data-fb="💄" loading="eager"></figure>
+                <figure class="art a2"><img src="https://loremflickr.com/420/420/lipstick?lock=902" alt="" data-fb="💋" loading="eager"></figure>
+                <figure class="art a3"><img src="https://loremflickr.com/420/420/perfume?lock=903" alt="" data-fb="🌸" loading="eager"></figure>
+              </div>
+            </article>
+
+            <article class="slide s2">
+              <div class="slide-text">
+                <span class="slide-tag">Lab va ko'z pardozi</span>
+                <h2>Siz uchun eng yaxshi lab bo'yoqlari va tushlar</h2>
+                <p>NYX, Maybelline, L'Oréal Paris, Essence va Fenty Beauty — yorqin ranglar, uzoq saqlanish.</p>
+                <div class="slide-btns">
+                  <button type="button" class="btn-gold" data-action="category" data-cat="lab">Lab bo'yoqlari</button>
+                  <button type="button" class="btn-ghost" data-action="category" data-cat="tush">Tush va ko'z</button>
+                </div>
+              </div>
+              <div class="slide-art" aria-hidden="true">
+                <figure class="art a1"><img src="https://loremflickr.com/520/640/lipstick,lips?lock=911" alt="" data-fb="💄" loading="lazy"></figure>
+                <figure class="art a2"><img src="https://loremflickr.com/420/420/mascara?lock=912" alt="" data-fb="👁️" loading="lazy"></figure>
+                <figure class="art a3"><img src="https://loremflickr.com/420/420/eyeshadow?lock=913" alt="" data-fb="🎨" loading="lazy"></figure>
+              </div>
+            </article>
+
+            <article class="slide s3">
+              <div class="slide-text">
+                <span class="slide-tag">Hid va parvarish</span>
+                <h2>Nafis atirlar va yumshoq kremlar</h2>
+                <p>Chanel, Dior, YSL atirlari hamda NIVEA, CeraVe, Vichy kremlari bilan terini asrang.</p>
+                <div class="slide-btns">
+                  <button type="button" class="btn-gold" data-action="category" data-cat="atir">Atirlar</button>
+                  <button type="button" class="btn-ghost" data-action="category" data-cat="krem">Kremlar</button>
+                </div>
+              </div>
+              <div class="slide-art" aria-hidden="true">
+                <figure class="art a1"><img src="https://loremflickr.com/520/640/perfume,bottle?lock=921" alt="" data-fb="🌸" loading="lazy"></figure>
+                <figure class="art a2"><img src="https://loremflickr.com/420/420/cream,skincare?lock=922" alt="" data-fb="🧴" loading="lazy"></figure>
+                <figure class="art a3"><img src="https://loremflickr.com/420/420/moisturizer?lock=923" alt="" data-fb="✨" loading="lazy"></figure>
+              </div>
+            </article>
+
+          </div>
+          <button type="button" class="slider-arrow prev" data-action="slide-prev" aria-label="Oldingi banner">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="slider-arrow next" data-action="slide-next" aria-label="Keyingi banner">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <div class="dots" id="dots"></div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="section-head center">
+          <h2>Kategoriyalar</h2>
+          <p>O'zingizga kerakli go'zallik vositasini toping</p>
+        </div>
+        <div class="cat-grid" id="catTiles"></div>
+      </div>
+
+      <div class="container section">
+        <div class="section-head">
+          <div><h2>Chegirmadagi mahsulotlar</h2><p>25% va undan ko'p tejash imkoniyati</p></div>
+          <button type="button" class="link-btn" data-action="flag" data-flag="deals">Hammasini ko'rish</button>
+        </div>
+        <div class="grid" id="dealsGrid"></div>
+      </div>
+
+      <div class="container section">
+        <div class="section-head">
+          <div><h2>Eng mashhur mahsulotlar</h2><p>Xaridorlar eng ko'p tanlagan</p></div>
+          <button type="button" class="link-btn" data-action="flag" data-flag="popular">Hammasini ko'rish</button>
+        </div>
+        <div class="grid" id="popularGrid"></div>
+      </div>
+
+      <div class="container section">
+        <div class="section-head">
+          <div><h2>Yangi kelganlar</h2><p>Yangi mahsulotlar bilan tanishing</p></div>
+          <button type="button" class="link-btn" data-action="flag" data-flag="new">Hammasini ko'rish</button>
+        </div>
+        <div class="grid" id="newGrid"></div>
+      </div>
+
+      <div class="container section">
+        <div class="features">
+          <div class="feature"><span>🚚</span><div><b>Tez yetkazib berish</b><small>400 000 so'mdan yuqori buyurtmada bepul</small></div></div>
+          <div class="feature"><span>✅</span><div><b>Asl mahsulotlar</b><small>Mashhur brendlar, sifat kafolati</small></div></div>
+          <div class="feature"><span>↩️</span><div><b>Qaytarish</b><small>Ochilmagan mahsulotni 7 kun ichida qaytaring</small></div></div>
+          <div class="feature"><span>💳</span><div><b>Qulay to'lov</b><small>Naqd pul yoki karta orqali</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KATALOG ============ -->
+    <section class="view" id="view-catalog" hidden>
+      <div class="container">
+        <div class="page-head">
+          <button type="button" class="back-btn" data-action="go-home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Bosh sahifa
+          </button>
+          <div class="page-title">
+            <h1 id="catalogTitle">Katalog</h1>
+            <span class="count" id="catalogCount"></span>
+          </div>
+        </div>
+
+        <div class="chips" id="chips" aria-label="Kategoriya bo'yicha filtr"></div>
+
+        <div class="filters">
+          <label class="f-item">
+            <span>Saralash</span>
+            <select id="sortSelect">
+              <option value="default">Tavsiya etilgan</option>
+              <option value="asc">Arzonidan qimmatiga</option>
+              <option value="desc">Qimmatidan arzoniga</option>
+              <option value="popular">Eng mashhurlari</option>
+              <option value="rating">Reyting bo'yicha</option>
+              <option value="discount">Chegirma bo'yicha</option>
+            </select>
+          </label>
+          <label class="f-item">
+            <span>Narx: dan (so'm)</span>
+            <input type="number" id="minPrice" min="0" step="1000" inputmode="numeric" placeholder="0">
+          </label>
+          <label class="f-item">
+            <span>Narx: gacha (so'm)</span>
+            <input type="number" id="maxPrice" min="0" step="1000" inputmode="numeric" placeholder="2 000 000">
+          </label>
+          <div class="f-checks">
+            <label class="check"><input type="checkbox" id="onlyDeals"><span>Faqat chegirmadagilar</span></label>
+            <label class="check"><input type="checkbox" id="onlyPopular"><span>Eng mashhurlar</span></label>
+          </div>
+          <button type="button" class="btn-outline" data-action="reset-filters">Tozalash</button>
+        </div>
+
+        <div class="grid" id="catalogGrid"></div>
+
+        <div class="empty" id="catalogEmpty" hidden>
+          <div class="empty-ico">🔍</div>
+          <h3>Hech narsa topilmadi</h3>
+          <p>So'rovni o'zgartiring yoki filtrlarni tozalab, qaytadan urinib ko'ring.</p>
+          <button type="button" class="btn-primary" data-action="reset-filters">Filtrlarni tozalash</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SEVIMLILAR ============ -->
+    <section class="view" id="view-fav" hidden>
+      <div class="container">
+        <div class="page-head">
+          <button type="button" class="back-btn" data-action="go-home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Bosh sahifa
+          </button>
+          <div class="page-title">
+            <h1>Sevimlilar</h1>
+            <span class="count" id="favCount"></span>
+          </div>
+        </div>
+
+        <div class="fav-actions" id="favActions" hidden>
+          <button type="button" class="btn-primary small" data-action="fav-to-cart">Hammasini savatchaga qo'shish</button>
+          <button type="button" class="btn-outline" data-action="clear-favs">Sevimlilarni tozalash</button>
+        </div>
+
+        <div class="grid" id="favGrid"></div>
+
+        <div class="empty" id="favEmpty" hidden>
+          <div class="empty-ico">💜</div>
+          <h3>Sevimlilar ro'yxati bo'sh</h3>
+          <p>Mahsulotdagi yurakcha tugmasini bosib, yoqqan kosmetikalarni shu yerga saqlang.</p>
+          <button type="button" class="btn-primary" data-action="go-catalog">Katalogga o'tish</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="f-brand">
+        <a href="#" class="logo light" data-action="go-home" aria-label="ZULFIYA SHOP — bosh sahifa">
+          <svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <defs>
+              <linearGradient id="lgZf" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#a45ae0"/>
+                <stop offset="1" stop-color="#5e1f96"/>
+              </linearGradient>
+            </defs>
+            <circle cx="22" cy="22" r="21" fill="url(#lgZf)"/>
+            <circle cx="22" cy="22" r="18.5" fill="none" stroke="#e8c872" stroke-width="1.2"/>
+            <path d="M14 14h16l-12 16h13" fill="none" stroke="#f6e7bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="logo-text">ZULFIYA<em>SHOP</em></span>
+        </a>
+        <p>Go'zallik har bir detalda! Sevimli brendlaringizni qulay narxda xarid qiling.</p>
+      </div>
+
+      <div class="f-col">
+        <h4>Ma'lumot</h4>
+        <button type="button" data-action="info" data-info="about">Biz haqimizda</button>
+        <button type="button" data-action="info" data-info="contact">Aloqa</button>
+        <button type="button" data-action="info" data-info="delivery">Yetkazib berish</button>
+      </div>
+
+      <div class="f-col">
+        <h4>Xaridorlarga</h4>
+        <button type="button" data-action="go-catalog">Katalog</button>
+        <button type="button" data-action="go-fav">Sevimlilar</button>
+        <button type="button" data-action="open-cart">Savatcha</button>
+      </div>
+
+      <div class="f-col">
+        <h4>Biz ijtimoiy tarmoqlarda</h4>
+        <div class="socials">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+          </a>
+          <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2L2.9 11.4c-.9.4-.9 1.1-.2 1.3l4.7 1.5 1.8 5.6c.2.6.4.8.9.8s.7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L22.9 5.6c.3-1.2-.4-1.7-1.4-1.4zM8.6 13.6l9.5-6c.4-.3.9-.1.5.2l-7.9 7.1-.3 3.3z"/></svg>
+          </a>
+        </div>
+        <small class="f-note">Instagram va Telegram</small>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">© <span id="year">2026</span> ZULFIYA SHOP. Barcha huquqlar himoyalangan. Bu demo loyiha.</div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay" data-action="close-cart"></div>
+
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Savatcha <span id="drawerCount"></span></h2>
+      <button type="button" class="icon-btn" data-action="close-cart" aria-label="Savatchani yopish">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFooter"></div>
+  </aside>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-box" id="modalBox">
+      <button type="button" class="icon-btn modal-close" data-action="close-modal" aria-label="Oynani yopish">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <button type="button" class="to-top" id="toTop" data-action="top" aria-label="Sahifa tepasiga qaytish" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+  </button>
+
+</body>
+</html>
